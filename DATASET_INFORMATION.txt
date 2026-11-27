@@ -1,0 +1,270 @@
+============================================================
+DATASET INFORMATION
+============================================================
+
+Project Title:
+Explainable Deep Learning for Post-COVID Lung Fibrosis Screening
+Using Chest X-rays
+
+Student:
+Shaik Thaslim
+
+Register Number:
+AV.SC.U4AIE23138
+
+Department:
+Computer Science and Engineering – Artificial Intelligence
+
+Institution:
+Amrita Vishwa Vidyapeetham – Amaravati
+
+Guide:
+Dr. Satya Rajendra Singh
+
+
+============================================================
+1. DATASET ORGANIZATION
+============================================================
+
+The project dataset directory contains the following datasets:
+
+02_Dataset/
+│
+├── Fibrosis_Dataset/
+│   ├── Fibrosis/
+│   └── Normal/
+│
+└── NIH_CXR14/
+    ├── images_224/
+    ├── BBox_List_2017
+    └── Data_Entry_2017
+
+
+============================================================
+2. FIBROSIS DATASET
+============================================================
+
+Folder:
+Fibrosis_Dataset/
+
+Class folders:
+
+Fibrosis_Dataset/
+├── Fibrosis/
+└── Normal/
+
+Purpose:
+The dataset provides chest X-ray images organized into two
+binary classification categories:
+
+Class 0:
+Normal
+
+Class 1:
+Fibrosis
+
+The dataset is used as the primary organized image source for
+the binary Fibrosis-versus-Normal classification task.
+
+The images are processed by the project preprocessing pipeline
+before being provided to the deep-learning model.
+
+
+============================================================
+3. NIH CHEST X-RAY DATASET
+============================================================
+
+Folder:
+NIH_CXR14/
+
+Contents:
+
+NIH_CXR14/
+├── images_224/
+├── BBox_List_2017
+└── Data_Entry_2017
+
+The NIH Chest X-ray dataset is a large-scale chest radiograph
+dataset containing chest X-ray images together with associated
+metadata and disease-label information.
+
+The local project copy contains:
+
+1. images_224
+   Resized chest X-ray images used by the project data pipeline.
+
+2. BBox_List_2017
+   Bounding-box information associated with selected findings.
+
+3. Data_Entry_2017
+   Metadata and disease-label information for the NIH
+   ChestX-ray14 images.
+
+The NIH dataset was considered as a source for Normal and
+Fibrosis-related chest X-ray samples and for evaluating
+cross-dataset/generalization behavior.
+
+
+============================================================
+4. POST-COVID DATASET
+============================================================
+
+The project focuses on post-COVID lung fibrosis screening.
+
+However, a separate folder named:
+
+03_Post_COVID_Lung_Fibrosis_Dataset/
+
+is NOT present in the dataset directory shown in the final
+local project structure.
+
+Therefore, this dataset information file does not claim that
+a separate Post-COVID dataset is physically included in the
+submitted dataset folder.
+
+Post-COVID pulmonary fibrosis is the clinical problem domain
+and motivation of the project.
+
+
+============================================================
+5. IMAGE PREPROCESSING
+============================================================
+
+The project preprocessing pipeline prepares chest X-ray images
+for deep-learning classification.
+
+The documented preprocessing includes:
+
+• Image resizing to 224 × 224 pixels.
+• Conversion to RGB representation.
+• Pixel normalization by dividing pixel values by 255.
+• Data augmentation during model development/training.
+• Efficient image loading using memory-mapped data structures
+  where applicable.
+
+The resulting image input has the conceptual form:
+
+224 × 224 × 3
+
+
+============================================================
+6. CLASSIFICATION TASK
+============================================================
+
+The project formulates the problem as binary classification.
+
+Class 0:
+Normal
+
+Class 1:
+Fibrosis
+
+The model produces a probability using a sigmoid output.
+
+A classification threshold of 0.4 is used in the final
+implementation.
+
+Probability < 0.40:
+Low risk / Normal-oriented prediction
+
+Probability 0.40 to < 0.70:
+Moderate risk
+
+Probability ≥ 0.70:
+High risk
+
+
+============================================================
+7. DATA SPLITTING
+============================================================
+
+The project notebook uses:
+
+TEST_RATIO = 0.2
+
+RANDOM_STATE = 42
+
+The train/test organization is stored using:
+
+train_idx.npy
+test_idx.npy
+
+The corresponding label information is stored using:
+
+y_all.dat
+
+
+============================================================
+8. DATASET LOADING NOTE
+============================================================
+
+During one documented notebook execution, the NIH label
+processing identified:
+
+NIH Fibrosis labels: 727
+NIH Normal labels sampled: 3000
+
+However, the same execution reported:
+
+NIH Images Successfully Loaded: 0
+
+and:
+
+External Dataset Images Loaded: 3227
+
+Therefore, the exact contribution of NIH images to that
+particular executed training run should not be assumed solely
+from the presence of the NIH dataset files.
+
+This distinction is retained to ensure that the final project
+documentation does not overstate dataset usage.
+
+
+============================================================
+9. DATASET LIMITATIONS
+============================================================
+
+The datasets may contain differences in:
+
+• Image acquisition equipment
+• Image resolution
+• Patient population
+• Disease prevalence
+• Image quality
+• Labeling methodology
+• Clinical setting
+• Dataset distribution
+
+These differences can produce domain shift between training
+and evaluation data.
+
+Consequently, performance obtained on public datasets should
+not be interpreted as clinical validation.
+
+
+============================================================
+10. IMPORTANT PROJECT NOTE
+============================================================
+
+This project is an AI-assisted screening and decision-support
+framework.
+
+It is NOT a clinically validated diagnostic system.
+
+The model should not be used as a replacement for:
+
+• Radiologist interpretation
+• Clinical examination
+• Computed Tomography (CT)
+• Laboratory investigations
+• Physician decision-making
+
+Grad-CAM visualizations are provided to improve model
+interpretability. They indicate image regions that contribute
+to the model prediction but do not prove the presence or
+absence of pulmonary fibrosis.
+
+
+============================================================
+END OF DATASET INFORMATION
+============================================================
